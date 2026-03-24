@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Jindal — Finance & Valuation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0b0f1a;
+  --ink-2:#1c2340;
+  --ink-3:#2e3a60;
+  --gold:#b8903a;
+  --gold-l:#d4aa55;
+  --gold-faint:rgba(184,144,58,0.12);
+  --cream:#faf8f3;
+  --cream-2:#f2ede4;
+  --paper:#fff;
+  --muted:#7a8099;
+  --border:#e0dcd4;
+  --green:#1a5c3a;
+  --green-bg:#eaf4ee;
+  --red:#8b1a1a;
+  --red-bg:#faeaea;
+}
+
+html{scroll-behavior:smooth;font-size:15px}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ── CURSOR ── */
+*{cursor:default}
+a,button{cursor:pointer}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 48px;
+  background:rgba(10,14,26,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(184,144,58,0.18);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;
+  color:#fff;letter-spacing:0.02em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold-l)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  background:var(--ink);
+  display:flex;align-items:center;
+  padding:120px 80px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(184,144,58,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,144,58,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;
+  top:-120px;right:-120px;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(184,144,58,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-glow-2{
+  position:absolute;
+  bottom:-200px;left:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(46,58,96,0.4) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:0.2em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-eyebrow::before{
+  content:'';display:block;
+  width:32px;height:1px;
+  background:var(--gold);
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,92px);
+  font-weight:300;
+  color:#fff;
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin-bottom:8px;
+}
+.hero-name em{
+  font-style:italic;
+  color:var(--gold-l);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:300;
+  color:rgba(255,255,255,0.45);
+  letter-spacing:0.04em;
+  margin-bottom:36px;
+  font-style:italic;
+}
+.hero-desc{
+  max-width:520px;
+  font-size:15px;
+  color:rgba(255,255,255,0.55);
+  line-height:1.75;
+  margin-bottom:44px;
+  font-weight:300;
+}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:72px}
+.btn-primary{
+  font-family:'DM Mono',monospace;
+  font-size:12px;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:14px 28px;
+  background:var(--gold);
+  color:var(--ink);
+  text-decoration:none;
+  transition:background 0.2s,transform 0.2s;
+  font-weight:500;
+}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-ghost{
+  font-family:'DM Mono',monospace;
+  font-size:12px;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:13px 28px;
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-l)}
+
+.hero-stats{
+  display:flex;gap:48px;flex-wrap:wrap;
+  padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.stat-item{}
+.stat-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:500;
+  color:#fff;line-height:1;
+  margin-bottom:6px;
+}
+.stat-val span{color:var(--gold);font-size:18px}
+.stat-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.14em;
+  color:rgba(255,255,255,0.35);
+  text-transform:uppercase;
+}
+
+/* ── SECTION WRAPPERS ── */
+section{padding:96px 48px}
+.container{max-width:1100px;margin:0 auto}
+
+.sec-head{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:56px;
+}
+.sec-num{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--gold);
+  letter-spacing:0.14em;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:500;
+  color:var(--ink-2);
+}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ── ABOUT ── */
+#about{background:var(--paper)}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:80px;
+  align-items:start;
+}
+.about-left{}
+.about-right{}
+.about-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:400;
+  line-height:1.2;
+  color:var(--ink);
+  margin-bottom:24px;
+}
+.about-headline em{font-style:italic;color:var(--gold)}
+.about-body{
+  font-size:15px;color:var(--muted);
+  line-height:1.8;font-weight:300;
+  margin-bottom:28px;
+}
+.contact-list{
+  list-style:none;
+  display:flex;flex-direction:column;gap:12px;
+}
+.contact-list li{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;
+}
+.contact-list .c-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.12em;
+  color:var(--gold);text-transform:uppercase;
+  min-width:72px;
+}
+.contact-list .c-val{color:var(--ink-3);font-weight:400}
+.contact-list a{color:var(--ink-3);text-decoration:none}
+.contact-list a:hover{color:var(--gold)}
+
+/* skills block */
+.skills-block{margin-top:8px}
+.skill-group{margin-bottom:24px}
+.skill-group-name{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.14em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:12px;
+}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  font-size:12px;
+  padding:5px 14px;
+  background:var(--cream-2);
+  border:1px solid var(--border);
+  color:var(--ink-3);
+  font-weight:400;
+}
+
+/* ── EDUCATION ── */
+#education{background:var(--cream)}
+.edu-list{display:flex;flex-direction:column;gap:2px}
+.edu-item{
+  background:var(--paper);
+  border:1px solid var(--border);
+  padding:24px 32px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:16px;
+  transition:border-color 0.2s;
+}
+.edu-item:hover{border-color:var(--gold)}
+.edu-deg{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:500;
+  color:var(--ink-2);
+  margin-bottom:4px;
+}
+.edu-inst{
+  font-size:13px;color:var(--muted);font-weight:300;
+}
+.edu-right{text-align:right}
+.edu-year{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:6px;
+}
+.edu-score{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:500;color:var(--ink-2);
+}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--paper)}
+.exp-list{display:flex;flex-direction:column;gap:32px}
+.exp-card{
+  border-left:2px solid var(--border);
+  padding-left:28px;
+  position:relative;
+  transition:border-color 0.2s;
+}
+.exp-card:hover{border-color:var(--gold)}
+.exp-card::before{
+  content:'';
+  position:absolute;left:-5px;top:6px;
+  width:8px;height:8px;
+  background:var(--cream);
+  border:2px solid var(--border);
+  border-radius:50%;
+  transition:border-color 0.2s,background 0.2s;
+}
+.exp-card:hover::before{border-color:var(--gold);background:var(--gold)}
+.exp-meta{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;margin-bottom:4px;flex-wrap:wrap;
+}
+.exp-role{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;color:var(--ink-2);
+}
+.exp-period{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--gold);
+  letter-spacing:0.08em;white-space:nowrap;
+}
+.exp-org{
+  font-size:13px;color:var(--muted);font-weight:300;
+  margin-bottom:14px;
+}
+.exp-bullets{
+  list-style:none;
+  display:flex;flex-direction:column;gap:8px;
+}
+.exp-bullets li{
+  font-size:14px;color:var(--ink-3);
+  line-height:1.6;font-weight:300;
+  display:flex;gap:10px;
+}
+.exp-bullets li::before{
+  content:'—';
+  color:var(--gold);font-size:12px;
+  flex-shrink:0;margin-top:2px;
+}
+
+/* ── ACHIEVEMENTS ── */
+#achievements{background:var(--cream)}
+.ach-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.ach-card{
+  background:var(--paper);
+  border:1px solid var(--border);
+  padding:24px 28px;
+  display:flex;gap:18px;
+  align-items:flex-start;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.ach-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ach-icon{
+  font-size:22px;flex-shrink:0;margin-top:2px;
+}
+.ach-text{
+  font-size:14px;color:var(--ink-3);
+  line-height:1.65;font-weight:300;
+}
+.ach-text strong{font-weight:500;color:var(--ink)}
+
+/* ── PROJECTS ── */
+#projects{background:var(--ink)}
+#projects .sec-title{color:#fff}
+#projects .sec-num{color:var(--gold-l)}
+#projects .sec-line{background:rgba(255,255,255,0.1)}
+
+.proj-cards{display:flex;flex-direction:column;gap:40px}
+
+.proj-card{
+  background:var(--ink-2);
+  border:1px solid rgba(255,255,255,0.07);
+  overflow:hidden;
+  transition:border-color 0.25s;
+}
+.proj-card:hover{border-color:rgba(184,144,58,0.4)}
+
+.proj-header{
+  background:rgba(0,0,0,0.3);
+  padding:28px 36px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.proj-ticker{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--gold);
+  letter-spacing:0.14em;margin-bottom:8px;
+}
+.proj-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:500;
+  color:#fff;line-height:1.2;
+}
+.proj-badge{
+  font-family:'DM Mono',monospace;
+  font-size:11px;padding:5px 14px;
+  border:1px solid rgba(184,144,58,0.35);
+  color:rgba(255,255,255,0.55);
+  letter-spacing:0.06em;white-space:nowrap;
+  align-self:flex-start;
+}
+
+.proj-metrics{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.pm-cell{
+  padding:18px 20px;
+  border-right:1px solid rgba(255,255,255,0.06);
+}
+.pm-cell:last-child{border-right:none}
+.pm-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:0.14em;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.pm-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:500;
+  color:#fff;
+}
+.pm-val.hi{color:var(--gold-l)}
+
+.proj-body{padding:28px 36px}
+.proj-section-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.16em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:14px;margin-top:28px;
+}
+.proj-section-lbl:first-child{margin-top:0}
+.proj-p{
+  font-size:14px;color:rgba(255,255,255,0.5);
+  line-height:1.75;font-weight:300;
+}
+
+.proj-table{width:100%;border-collapse:collapse;font-size:13px}
+.proj-table thead tr{border-bottom:1px solid rgba(255,255,255,0.1)}
+.proj-table th{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+  padding:10px 14px;text-align:left;font-weight:400;
+}
+.proj-table td{
+  padding:10px 14px;color:rgba(255,255,255,0.55);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-weight:300;
+}
+.proj-table td:first-child{color:rgba(255,255,255,0.75)}
+
+.out-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.out-cell{
+  background:rgba(0,0,0,0.25);
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.out-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.out-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;color:#fff;
+}
+.out-val.hi{color:var(--gold-l)}
+
+.findings-list{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.finding-item{
+  display:flex;gap:12px;
+  font-size:13px;color:rgba(255,255,255,0.45);
+  line-height:1.65;font-weight:300;
+}
+.fd-dot{
+  width:6px;height:6px;
+  background:var(--gold);border-radius:50%;
+  flex-shrink:0;margin-top:5px;
+}
+
+.proj-footer{
+  padding:16px 36px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.pf-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.25);text-transform:uppercase;
+}
+.tool-tag{
+  font-family:'DM Mono',monospace;
+  font-size:11px;padding:4px 12px;
+  background:rgba(184,144,58,0.1);
+  border:1px solid rgba(184,144,58,0.25);
+  color:rgba(255,255,255,0.5);
+  letter-spacing:0.04em;
+}
+
+/* academic projects */
+.acad-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:0;
+}
+.acad-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  padding:22px 24px;
+  transition:border-color 0.2s;
+}
+.acad-card:hover{border-color:rgba(184,144,58,0.4)}
+.acad-co{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.14em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.acad-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:500;color:#fff;
+  margin-bottom:10px;line-height:1.3;
+}
+.acad-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+.acad-bullets li{
+  font-size:12px;color:rgba(255,255,255,0.4);
+  line-height:1.55;font-weight:300;
+  padding-left:16px;position:relative;
+}
+.acad-bullets li::before{
+  content:'·';
+  position:absolute;left:4px;
+  color:var(--gold);
+}
+
+/* ── CERTIFICATIONS ── */
+#certifications{background:var(--paper)}
+.cert-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.cert-card{
+  background:var(--cream);
+  border:1px solid var(--border);
+  padding:24px 22px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.cert-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cert-icon{font-size:24px;margin-bottom:14px}
+.cert-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:500;
+  color:var(--ink-2);line-height:1.3;
+  margin-bottom:6px;
+}
+.cert-org{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.12em;
+  color:var(--gold);text-transform:uppercase;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  padding:48px;
+  text-align:center;
+  border-top:1px solid rgba(184,144,58,0.2);
+}
+.footer-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:300;
+  color:#fff;letter-spacing:0.04em;
+  margin-bottom:8px;
+}
+.footer-sub{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.16em;
+  color:rgba(255,255,255,0.25);text-transform:uppercase;
+}
+.footer-links{
+  display:flex;justify-content:center;gap:32px;
+  margin-top:24px;
+}
+.footer-links a{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.35);
+  text-decoration:none;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold-l)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-eyebrow{animation:fadeUp 0.6s ease 0.1s both}
+.hero-name{animation:fadeUp 0.7s ease 0.2s both}
+.hero-title{animation:fadeUp 0.7s ease 0.35s both}
+.hero-desc{animation:fadeUp 0.7s ease 0.45s both}
+.hero-ctas{animation:fadeUp 0.7s ease 0.55s both}
+.hero-stats{animation:fadeUp 0.7s ease 0.65s both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  #hero{padding:100px 28px 60px}
+  section{padding:72px 24px}
+  .about-grid{grid-template-columns:1fr}
+  .proj-metrics{grid-template-columns:repeat(3,1fr)}
+  .ach-grid,.cert-grid,.acad-grid{grid-template-columns:1fr}
+  .findings-list{grid-template-columns:1fr}
+  .out-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Harsh <span>Jindal</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">MBA Candidate · Delhi Technological University</div>
+    <h1 class="hero-name">Harsh<br><em>Jindal</em></h1>
+    <p class="hero-title">Finance · Valuation · Portfolio Analysis</p>
+    <p class="hero-desc">Wealth Management Intern building driver-based financial models and DCF valuations across Indian financial services — equity, banking, and asset management.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Finance Work</a>
+      <a href="mailto:harshjindal200@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-val">88.8<span>%</span></div>
+        <div class="stat-lbl">MBA Score</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">Top<span> 1%</span></div>
+        <div class="stat-lbl">CTET National Rank</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">10K<span>+</span></div>
+        <div class="stat-lbl">Educators Mobilised</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">5K<span>+</span></div>
+        <div class="stat-lbl">Students Integrated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">01 /</span>
+      <span class="sec-title">About</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-left">
+        <h2 class="about-headline">Finance professional<br>focused on <em>Indian markets</em></h2>
+        <p class="about-body">I am an MBA candidate at Delhi School of Management (DTU) with a focus on equity research, financial modelling, and valuation within Indian financial services. Currently interning at InvestMyFunds where I execute Monte Carlo–based portfolio simulations and DCF valuations.</p>
+        <p class="about-body">My approach prioritises driver-based assumptions anchored to historical operating performance, allowing stress-testing across macro scenarios. Models are fully linked across three statements — changes to top-line assumptions cascade automatically through to equity value.</p>
+        <ul class="contact-list">
+          <li><span class="c-label">Email</span><a href="mailto:harshjindal200@gmail.com" class="c-val">harshjindal200@gmail.com</a></li>
+          <li><span class="c-label">Phone</span><span class="c-val">+91-8506874267</span></li>
+          <li><span class="c-label">LinkedIn</span><a href="#" class="c-val">linkedin.com/in/harshjindal</a></li>
+          <li><span class="c-label">Location</span><span class="c-val">New Delhi, India</span></li>
+        </ul>
+      </div>
+      <div class="about-right">
+        <div class="skills-block">
+          <div class="skill-group">
+            <div class="skill-group-name">Finance & Valuation</div>
+            <div class="skill-pills">
+              <span class="pill">DCF Modelling</span>
+              <span class="pill">FCFF / CAPM</span>
+              <span class="pill">Monte Carlo Simulation</span>
+              <span class="pill">3-Statement Modelling</span>
+              <span class="pill">DuPont Analysis</span>
+              <span class="pill">Sensitivity Analysis</span>
+              <span class="pill">Portfolio Backtesting</span>
+              <span class="pill">Credit Analysis</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-name">Technical Skills</div>
+            <div class="skill-pills">
+              <span class="pill">Microsoft Excel</span>
+              <span class="pill">Pivot Tables</span>
+              <span class="pill">Python (Foundational)</span>
+              <span class="pill">Power BI (Foundational)</span>
+              <span class="pill">Word & PowerPoint</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-name">Sector Focus</div>
+            <div class="skill-pills">
+              <span class="pill">Indian Banking</span>
+              <span class="pill">Asset Management</span>
+              <span class="pill">Financial Services</span>
+              <span class="pill">BNPL / Fintech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">02 /</span>
+      <span class="sec-title">Education</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">Master of Business Administration</div>
+          <div class="edu-inst">Delhi School of Management, Delhi Technological University</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-year">2025 – 2027</div>
+          <div class="edu-score">88.80%</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">Bachelor of Science (General)</div>
+          <div class="edu-inst">Indira Gandhi National Open University</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-year">2021 – 2024</div>
+          <div class="edu-score">63.47%</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">Diploma in Elementary Education</div>
+          <div class="edu-inst">Sirifort Institute of Computer Technology & Management</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-year">2020 – 2022</div>
+          <div class="edu-score">79.50%</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">HSC — Science</div>
+          <div class="edu-inst">Bal Bhawan Public School, CBSE</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-year">2019 – 2020</div>
+          <div class="edu-score">77.40%</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">SSC — General</div>
+          <div class="edu-inst">Bal Bhawan Public School, CBSE</div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-year">2017 – 2018</div>
+          <div class="edu-score">87.50%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">03 /</span>
+      <span class="sec-title">Work Experience</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-meta">
+          <div class="exp-role">Wealth Management Intern</div>
+          <div class="exp-period">Dec 2025 – Present</div>
+        </div>
+        <div class="exp-org">InvestMyFunds</div>
+        <ul class="exp-bullets">
+          <li>Executed Monte Carlo–based portfolio simulations to optimise asset allocation across equity, debt, and commodities, translating probability outcomes into actionable client investment rules.</li>
+          <li>Supported portfolio analysis by backtesting diversified multi-asset portfolios across multiple market scenarios, evaluating rebalancing strategies and their impact on risk metrics and return stability.</li>
+          <li>Performed bottom-up DCF valuations on select companies, applying sensitivity and scenario analysis to estimate intrinsic value ranges and support investment selection and portfolio position sizing.</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-meta">
+          <div class="exp-role">Research Center Apprentice</div>
+          <div class="exp-period">Feb 2025 – Jul 2025</div>
+        </div>
+        <div class="exp-org">Sri Aurobindo Society Rupantar</div>
+        <ul class="exp-bullets">
+          <li>Mobilised 10,000+ educators across India to inclusive education by resolving large-scale queries and coordinating multi-tier communication.</li>
+          <li>Integrated 5,000+ special needs students into the Project Inclusion app through tailored intervention plans for 1,000+ learners.</li>
+          <li>Directed 100+ teacher workshops introducing standardised frameworks; developed lesson templates and mentored educators in case-based design.</li>
+          <li>Implemented project-based learning for Classes 1–5 through structured booklets and modules; facilitated reflective evaluation dialogues.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section id="achievements">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">04 /</span>
+      <span class="sec-title">Achievements</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-text"><strong>Top 1% National Rank</strong> among 12 lakh candidates in the Central Teaching Eligibility Examination (CTET)</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🧮</div>
+        <div class="ach-text"><strong>Ranked 14th out of 5,000 participants</strong> in a Mathematics Aptitude Competition, demonstrating analytical excellence</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">⚡</div>
+        <div class="ach-text"><strong>National-level recognition</strong> in Abacus and Vedic Mathematics for speed and accuracy in mental calculations</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">✍️</div>
+        <div class="ach-text"><strong>Authored a viral LinkedIn insight</strong> on Swiggy's IPL campaign, driving 1,000+ organic impressions through data-led storytelling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">05 /</span>
+      <span class="sec-title">Finance Projects</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="proj-cards">
+
+      <!-- PROJECT 1 — ICICI BANK -->
+      <div class="proj-card">
+        <div class="proj-header">
+          <div>
+            <div class="proj-ticker">NSE: ICICIBANK · Banking · Coverage: FY2023A – FY2030E</div>
+            <div class="proj-name">ICICI Bank — DCF Valuation<br>& 3-Statement Model</div>
+          </div>
+          <div class="proj-badge">DCF · FCFF · CAPM · DuPont</div>
+        </div>
+        <div class="proj-metrics">
+          <div class="pm-cell">
+            <div class="pm-lbl">Intrinsic Value</div>
+            <div class="pm-val hi">₹780</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">WACC</div>
+            <div class="pm-val">7.28%</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Cost of Equity</div>
+            <div class="pm-val">11.41%</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Terminal Growth</div>
+            <div class="pm-val">5.0%</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Terminal Value</div>
+            <div class="pm-val">₹10,478 Cr</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-section-lbl">Objective</div>
+          <p class="proj-p">Built a fully integrated 3-statement financial model for ICICI Bank projecting interest income, operating expenses, provisions, and net income through FY2030. FCFF was derived from NOPAT adjusted for loan book growth (used as a proxy for net working capital changes), with the cost of equity estimated via CAPM using Damodaran's India equity risk premium.</p>
+
+          <div class="proj-section-lbl">Valuation Output</div>
+          <div class="out-grid">
+            <div class="out-cell"><div class="out-lbl">PV of FCFFs (5yr)</div><div class="out-val">₹1,155 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Terminal Value</div><div class="out-val">₹10,478 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Enterprise Value</div><div class="out-val">₹11,633 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Equity Value</div><div class="out-val hi">₹7,055 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Intrinsic Value / Share</div><div class="out-val hi">₹780</div></div>
+            <div class="out-cell"><div class="out-lbl">Capital Structure (D/E)</div><div class="out-val">50.7% / 49.3%</div></div>
+          </div>
+
+          <div class="proj-section-lbl">DuPont Return Analysis (FY2023 – FY2025)</div>
+          <table class="proj-table">
+            <thead><tr><th>Metric</th><th>FY2023A</th><th>FY2024A</th><th>FY2025A</th></tr></thead>
+            <tbody>
+              <tr><td>Net Profit Margin</td><td>24.71%</td><td>24.65%</td><td>24.63%</td></tr>
+              <tr><td>Asset Turnover Ratio</td><td>0.0815x</td><td>0.0886x</td><td>0.0905x</td></tr>
+              <tr><td>Return on Assets (RoA)</td><td>2.01%</td><td>2.18%</td><td>2.23%</td></tr>
+              <tr><td>Financial Leverage</td><td>7.89x</td><td>7.85x</td><td>7.25x</td></tr>
+              <tr><td>Return on Equity (RoE)</td><td>15.89%</td><td>17.15%</td><td>16.17%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="proj-section-lbl">Key Findings</div>
+          <div class="findings-list">
+            <div class="finding-item"><div class="fd-dot"></div><div>Interest income projected to grow at ~14.3% CAGR through FY2030, reaching ₹3,179 Cr, driven by loan book expansion above system growth.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>RoE stabilising in the 16–17% range reflects improving asset quality and declining provisions as NPA cycle normalises post-FY23.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>Deposit base projected to reach ₹30,980 Cr by FY2030 (CAGR 14%), sustained by CASA franchise and retail network expansion.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>Low WACC of 7.28% vs cost of equity of 11.41% reflects ICICI's debt-heavy capital structure, amplifying terminal value estimates in upside scenarios.</div></div>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <span class="pf-label">Built With</span>
+          <span class="tool-tag">Excel</span>
+          <span class="tool-tag">3-Statement Model</span>
+          <span class="tool-tag">FCFF DCF</span>
+          <span class="tool-tag">CAPM</span>
+          <span class="tool-tag">DuPont</span>
+          <span class="tool-tag">Sensitivity Table</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 — HDFC AMC -->
+      <div class="proj-card">
+        <div class="proj-header">
+          <div>
+            <div class="proj-ticker">NSE: HDFCAMC · Asset Management · Coverage: FY2022A – FY2030E</div>
+            <div class="proj-name">HDFC Asset Management Co. —<br>DCF Valuation & Growth Model</div>
+          </div>
+          <div class="proj-badge">DCF · FCFF · CAPM</div>
+        </div>
+        <div class="proj-metrics">
+          <div class="pm-cell">
+            <div class="pm-lbl">Intrinsic Value</div>
+            <div class="pm-val hi">₹937.5</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">WACC</div>
+            <div class="pm-val">12.65%</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Cost of Equity</div>
+            <div class="pm-val">12.96%</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Levered Beta</div>
+            <div class="pm-val">1.18</div>
+          </div>
+          <div class="pm-cell">
+            <div class="pm-lbl">Terminal Growth</div>
+            <div class="pm-val">3.37%</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-section-lbl">Objective</div>
+          <p class="proj-p">Constructed a DCF model for HDFC AMC — India's largest listed fund manager — projecting revenue, EBIT, and FCFF from FY2022 actuals through FY2030 estimates. Terminal value was derived using a sustainable growth rate implied by the retention ratio and return on equity, anchoring the perpetuity assumption to fundamentals rather than a fixed macro estimate.</p>
+
+          <div class="proj-section-lbl">Key Model Assumptions</div>
+          <table class="proj-table">
+            <thead><tr><th>Driver</th><th>Basis</th><th>Value Applied</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue CAGR (FY26–FY30)</td><td>Historical 3-yr avg</td><td>18.59% p.a.</td></tr>
+              <tr><td>SG&A Growth</td><td>Historical trend</td><td>7.28% p.a.</td></tr>
+              <tr><td>R&D / Tech Spend</td><td>Historical trend</td><td>16.39% p.a.</td></tr>
+              <tr><td>Risk-Free Rate</td><td>10Y GoI Bond Yield</td><td>6.65%</td></tr>
+              <tr><td>Equity Risk Premium</td><td>Damodaran India ERP</td><td>5.35%</td></tr>
+              <tr><td>Sustainable Growth Rate (g)</td><td>RoE × Retention Ratio (FY30E)</td><td>3.37%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="proj-section-lbl">Valuation Output</div>
+          <div class="out-grid">
+            <div class="out-cell"><div class="out-lbl">PV of FCFFs (5yr)</div><div class="out-val">₹16,695 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Terminal Value</div><div class="out-val">₹41,784 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">PV of Terminal Value</div><div class="out-val">₹23,036 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Enterprise Value</div><div class="out-val">₹39,731 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Equity Value</div><div class="out-val hi">₹39,658 Cr</div></div>
+            <div class="out-cell"><div class="out-lbl">Intrinsic Value / Share</div><div class="out-val hi">₹937.5</div></div>
+          </div>
+
+          <div class="proj-section-lbl">Profitability Trends (FY2022 – FY2025 Actuals)</div>
+          <table class="proj-table">
+            <thead><tr><th>Metric</th><th>FY2022A</th><th>FY2023A</th><th>FY2024A</th><th>FY2025A</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue (₹ Cr)</td><td>2,433</td><td>2,483</td><td>3,162</td><td>4,058</td></tr>
+              <tr><td>EBIT (₹ Cr)</td><td>1,864</td><td>1,880</td><td>2,487</td><td>3,296</td></tr>
+              <tr><td>EBIT Margin</td><td>76.6%</td><td>75.7%</td><td>78.7%</td><td>81.2%</td></tr>
+              <tr><td>Net Income (₹ Cr)</td><td>1,393</td><td>1,424</td><td>1,946</td><td>2,461</td></tr>
+              <tr><td>FCFF (₹ Cr)</td><td>—</td><td>1,477</td><td>1,998</td><td>2,519</td></tr>
+            </tbody>
+          </table>
+
+          <div class="proj-section-lbl">Key Findings</div>
+          <div class="findings-list">
+            <div class="finding-item"><div class="fd-dot"></div><div>EBIT margins expanding from 76% (FY22) to 88%+ (FY30E) reflect HDFC AMC's asset-light, operating-leverage-driven business model with minimal incremental capex.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>Revenue projected to compound at ~18.6% CAGR through FY2030, driven by AUM growth from India's SIP penetration and rising retail participation.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>High WACC of 12.65% vs ICICI's 7.28% reflects HDFC AMC's near-zero leverage (D/E: 3%), making equity the dominant 97% funding source with no tax shield benefit.</div></div>
+            <div class="finding-item"><div class="fd-dot"></div><div>Dividends paid projected to scale from ₹1,495 Cr (FY25) to ₹7,423 Cr (FY30E), signalling strong cash generation with limited reinvestment requirements.</div></div>
+          </div>
+        </div>
+        <div class="proj-footer">
+          <span class="pf-label">Built With</span>
+          <span class="tool-tag">Excel</span>
+          <span class="tool-tag">FCFF DCF</span>
+          <span class="tool-tag">CAPM</span>
+          <span class="tool-tag">Retention Ratio g</span>
+          <span class="tool-tag">3-Statement Model</span>
+        </div>
+      </div>
+
+      <!-- ACADEMIC PROJECTS -->
+      <div style="margin-top:8px">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;color:rgba(255,255,255,0.25);text-transform:uppercase;margin-bottom:20px;">Academic & Simulation Projects</div>
+        <div class="acad-grid">
+          <div class="acad-card">
+            <div class="acad-co">BCG · Campaign Analysis</div>
+            <div class="acad-title">Marketing Campaign Performance</div>
+            <ul class="acad-bullets">
+              <li>Analysed 500+ customer records using Pivot Tables to identify top-performing campaigns</li>
+              <li>Evaluated 100+ transactions to uncover spending patterns and behavioural insights driving user growth</li>
+            </ul>
+          </div>
+          <div class="acad-card">
+            <div class="acad-co">Accenture · BNPL Strategy</div>
+            <div class="acad-title">Buy Now Pay Later Insights</div>
+            <ul class="acad-bullets">
+              <li>Researched the BNPL model studying adoption trends and financial implications</li>
+              <li>Evaluated 100+ transactions to uncover spending patterns and behavioural insights</li>
+            </ul>
+          </div>
+          <div class="acad-card">
+            <div class="acad-co">Financial Analysis</div>
+            <div class="acad-title">Credit Risk & Lending</div>
+            <ul class="acad-bullets">
+              <li>Assessed financial statements to evaluate creditworthiness and measure lending risk</li>
+              <li>Built concise risk solutions ensuring accurate analysis and optimised financial recommendations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certifications">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">06 /</span>
+      <span class="sec-title">Certifications & Positions</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏦</div>
+        <div class="cert-name">JP Morgan Investment Banking Virtual Job Simulation</div>
+        <div class="cert-org">JP Morgan · Valuation & Financial Analysis</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div class="cert-name">Excel for Data Analysis</div>
+        <div class="cert-org">Coursera · 2025 · Advanced Functions & Visualisations</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-name">McKinsey Forward Program</div>
+        <div class="cert-org">McKinsey & Company · 2025 · Leadership & Digital Strategy</div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:24px 28px;background:var(--cream-2);border:1px solid var(--border);display:flex;gap:40px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Position of Responsibility</div>
+        <div style="font-size:14px;color:var(--ink-3);font-weight:300;">Member, Industrial & Academic Research Committee (2025) — Bridging industry–academia collaboration at DSM</div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Club Role</div>
+        <div style="font-size:14px;color:var(--ink-3);font-weight:300;">Consultant, The Marketing Society (2025) — Crafting strategic frameworks and market insights</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-name">Harsh Jindal</div>
+  <div class="footer-sub">MBA Candidate · Delhi School of Management · DTU · 2025</div>
+  <div class="footer-links">
+    <a href="mailto:harshjindal200@gmail.com">Email</a>
+    <a href="#">LinkedIn</a>
+    <a href="#projects">Finance Work</a>
+    <a href="#hero">Back to Top</a>
+  </div>
+</footer>
+
+</body>
+</html>
